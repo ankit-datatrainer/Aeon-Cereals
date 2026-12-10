@@ -1,7 +1,7 @@
 /* =====================================================================
    AEON CEREALS — site engine
    Header/footer injection, preloader, smooth scroll, scroll reveals,
-   editorial chronicle, business tabs, hero video, voice dock.
+   editorial chronicle, business tabs, voice dock.
    ===================================================================== */
 (function () {
   'use strict';
@@ -227,7 +227,6 @@
     initAccordion();
     initModal();
     initVoice();
-    initHeroVideo();
     initBizTabs();
 
     const start = () => {
@@ -312,33 +311,6 @@
       b.parentElement.classList.toggle('is-open');
       b.querySelector('span').textContent = b.parentElement.classList.contains('is-open') ? '–' : '+';
     }));
-  }
-
-  /* ---------- Hero video ---------- */
-  function initHeroVideo() {
-    const v = document.querySelector('.hero__media video');
-    if (!v) return;
-    v.muted = true; v.loop = true; v.playsInline = true;
-    const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    tryPlay();
-    // Mobile browsers may refuse autoplay until the page is loaded or touched
-    ['loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, tryPlay));
-    ['click', 'touchstart', 'scroll'].forEach(ev => document.addEventListener(ev, tryPlay, { once: true, passive: true }));
-    // Pause when the hero leaves the viewport so it costs nothing further down the page
-    new IntersectionObserver(en => { en[0].isIntersecting ? tryPlay() : v.pause(); }, { threshold: .05 })
-      .observe(v.closest('.hero'));
-
-    const mute = document.getElementById('heroMute');
-    if (!mute) return;
-    const iconOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>';
-    const iconOn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>';
-    mute.innerHTML = iconOff;
-    mute.addEventListener('click', () => {
-      v.muted = !v.muted;
-      mute.innerHTML = v.muted ? iconOff : iconOn;
-      mute.setAttribute('aria-label', v.muted ? 'Unmute video' : 'Mute video');
-      if (!v.muted) tryPlay();
-    });
   }
 
   /* ---------- Business tabs ---------- */

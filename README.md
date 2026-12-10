@@ -25,7 +25,7 @@ Type: **Google Sans**, with **Karla** and **Work Sans** as fallbacks.
 
 ## Features
 
-- Full-bleed looping **video hero** (`assets/hero_video.mp4`) with mute toggle and autoplay fallbacks.
+- Full-bleed **photo hero** (Indian farmers planting paddy) with a slow drift, switched off for reduced-motion users.
 - Preloader, curtain transition, Lenis smooth scrolling, GSAP ScrollTrigger reveals (left/right/clip-path), split-text headings, parallax heroes, custom cursor.
 - **Vertical timeline** on Our History: a gold spine that fills as you scroll, with twelve entries alternating in from the left and right.
 - Switchable **businesses panel** with cross-fading backgrounds, as on the Reliance home page.
