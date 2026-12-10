@@ -40,6 +40,10 @@
   const ABOUT = [...ABOUT_COMPANY, ...ABOUT_RD, ...ABOUT_IMPACT];
   const BRAND_NAME = 'Aeon Cereals Limited';
 
+  /* Paste the Foundation's payment page here (Razorpay, PayU, bank page, etc.).
+     While it is empty, every Donate button opens an email to the Foundation. */
+  const DONATION_URL = '';
+
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const extIcon = '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   const chevRight = '<svg class="chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
@@ -156,9 +160,8 @@
         <div class="footer__grid">
           <div>
             <a class="brand" href="index.html">${logo}<span class="brand__name">${BRAND_NAME}</span></a>
-            <p class="footer__tag">Purity is Life &middot; Est. 1995</p>
-            <p>A public limited company incorporated in New Delhi in 1995, and the house behind the 4K Natural range of dry fruits, spices, pulses, oils, ghee and organic staples.</p>
-            <p style="margin-top:13px">CIN: U74899DL1995PLC072664<br>FSSAI: 13322001000902</p>
+            <p class="footer__tag">Nature is Life &middot; Est. 1995</p>
+            <p>CIN: U74899DL1995PLC072664<br>FSSAI: 13322001000902</p>
           </div>
           <div><h4>About</h4><ul>${ABOUT_COMPANY.map(a => `<li><a href="${a.href}">${a.name}</a></li>`).join('')}</ul>
             <h4 class="footer__subhead">R&amp;D and Impact</h4><ul>${[...ABOUT_RD, ...ABOUT_IMPACT].map(a => `<li><a href="${a.href}">${a.name}</a></li>`).join('')}</ul></div>
@@ -213,6 +216,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     buildHeader();
     buildFooter();
+    if (DONATION_URL) document.querySelectorAll('[data-donate]').forEach(a => { a.href = DONATION_URL; a.target = '_blank'; a.rel = 'noopener'; });
     const pre = buildPreloader();
     const hasGSAP = typeof gsap !== 'undefined';
     if (hasGSAP && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);

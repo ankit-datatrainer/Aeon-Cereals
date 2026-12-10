@@ -50,3 +50,7 @@ Open `index.html` in a browser, or serve the folder:
 ```bash
 python -m http.server 8080
 ```
+
+## Donation link
+
+Set `DONATION_URL` near the top of `assets/js/site.js` to the Foundation's payment page. Every "Donate Now" button then opens it in a new tab. While it is empty, the buttons open an email to info@aeoncereals.com.

@@ -1244,3 +1244,16 @@ blockquote cite{display:block;margin-top:14px;font-family:var(--font-body);font-
 .pillar:hover::after{transform:scaleX(1)}
 @media(max-width:1024px){.pillars{grid-template-columns:repeat(3,1fr)}.pillar{border-bottom:1px solid rgba(255,255,255,.16)}}
 @media(max-width:520px){.pillars{grid-template-columns:1fr 1fr}.pillar:last-child{grid-column:span 2}}
+/* Donation strip inside the Foundation form */
+.donate{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;padding:22px 24px;margin:26px 0;background:var(--surface);border-left:3px solid var(--accent)}
+.donate>div{flex:1 1 260px}
+.donate b{display:block;font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--brand)}
+.donate p{margin-top:4px;font-size:.9rem;color:var(--ink-mid);max-width:52ch}
+.donate .btn{color:var(--ink);font-weight:600}
+.donate .btn:hover{color:#fff}
+.success__actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.success__actions .btn--accent{color:var(--ink)}
+.success__actions .btn--accent:hover{color:#fff}
+/* Two-director board */
+.board--duo{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}
+@media(max-width:700px){.board--duo{grid-template-columns:1fr}.donate .btn{width:100%;justify-content:center}}
